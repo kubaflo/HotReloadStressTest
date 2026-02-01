@@ -1,0 +1,262 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:HotReloadStressTest.ViewModels"
+             x:Class="HotReloadStressTest.Pages.ComplexBindingsPage"
+             x:DataType="vm:ComplexBindingsViewModel"
+             Title="Complex Bindings">
+    
+    <ContentPage.BindingContext>
+        <vm:ComplexBindingsViewModel />
+    </ContentPage.BindingContext>
+    
+    <ScrollView>
+        <VerticalStackLayout Spacing="15" Padding="15">
+            
+            <Label Text="🔗 Complex Bindings Test" FontSize="24" FontAttributes="Bold" 
+                   TextColor="#D32F2F" HorizontalOptions="Center" />
+            
+            <!-- Section 1: Nested Object Bindings -->
+            <Border BackgroundColor="#FFEBEE" Padding="15" StrokeShape="RoundRectangle 12" Stroke="Transparent">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="👤 Nested Object Bindings" FontAttributes="Bold" FontSize="16" />
+                    
+                    <Grid ColumnDefinitions="Auto,*" RowDefinitions="Auto,Auto,Auto,Auto,Auto" ColumnSpacing="15" RowSpacing="8">
+                        <!-- User.FullName (computed from nested) -->
+                        <Label Text="Full Name:" FontAttributes="Bold" />
+                        <Label Grid.Column="1" Text="{Binding CurrentUser.FullName}" />
+                        
+                        <!-- Deeply nested: User.Address.CityState -->
+                        <Label Grid.Row="1" Text="Location:" FontAttributes="Bold" />
+                        <Label Grid.Row="1" Grid.Column="1" Text="{Binding CurrentUser.Address.CityState}" />
+                        
+                        <!-- Even deeper: User.Address.FullAddress -->
+                        <Label Grid.Row="2" Text="Full Address:" FontAttributes="Bold" />
+                        <Label Grid.Row="2" Grid.Column="1" Text="{Binding CurrentUser.Address.FullAddress}" 
+                               FontSize="12" LineBreakMode="WordWrap" />
+                        
+                        <!-- Nested preferences -->
+                        <Label Grid.Row="3" Text="Theme:" FontAttributes="Bold" />
+                        <Label Grid.Row="3" Grid.Column="1" Text="{Binding CurrentUser.Preferences.Theme}" />
+                        
+                        <!-- Two-way nested binding -->
+                        <Label Grid.Row="4" Text="First Name:" FontAttributes="Bold" />
+                        <Entry Grid.Row="4" Grid.Column="1" Text="{Binding CurrentUser.FirstName}" 
+                               Placeholder="Edit first name" />
+                    </Grid>
+                </VerticalStackLayout>
+            </Border>
+            
+            <!-- Section 2: Computed/Derived Properties with Chained Updates -->
+            <Border BackgroundColor="#E3F2FD" Padding="15" StrokeShape="RoundRectangle 12" Stroke="Transparent">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="🧮 Computed Properties" FontAttributes="Bold" FontSize="16" />
+                    
+                    <Grid ColumnDefinitions="*,*" RowSpacing="10" ColumnSpacing="10">
+                        <VerticalStackLayout>
+                            <Label Text="{Binding BasePrice, StringFormat='Base: ${0:F2}'}" />
+                            <Slider Minimum="10" Maximum="500" Value="{Binding BasePrice}" />
+                        </VerticalStackLayout>
+                        <VerticalStackLayout Grid.Column="1">
+                            <Label Text="{Binding Quantity, StringFormat='Qty: {0}'}" />
+                            <Stepper Minimum="1" Maximum="10" Value="{Binding Quantity}" />
+                        </VerticalStackLayout>
+                    </Grid>
+                    
+                    <Grid ColumnDefinitions="*,*" RowSpacing="10" ColumnSpacing="10">
+                        <VerticalStackLayout>
+                            <Label Text="{Binding TaxRate, StringFormat='Tax: {0:P0}'}" />
+                            <Slider Minimum="0" Maximum="0.25" Value="{Binding TaxRate}" />
+                        </VerticalStackLayout>
+                        <VerticalStackLayout Grid.Column="1">
+                            <Label Text="{Binding DiscountPercent, StringFormat='Discount: {0:F0}%'}" />
+                            <Slider Minimum="0" Maximum="50" Value="{Binding DiscountPercent}" />
+                        </VerticalStackLayout>
+                    </Grid>
+                    
+                    <BoxView Color="#90CAF9" HeightRequest="1" />
+                    
+                    <!-- All these update when any above changes -->
+                    <Label Text="{Binding PriceBreakdown}" FontSize="12" TextColor="Gray" HorizontalTextAlignment="Center" />
+                    <Label Text="{Binding TotalPrice, StringFormat='Total: ${0:F2}'}" 
+                           FontSize="24" FontAttributes="Bold" TextColor="#1565C0" HorizontalOptions="Center" />
+                </VerticalStackLayout>
+            </Border>
+            
+            <!-- Section 3: Multi-State Boolean Combinations -->
+            <Border BackgroundColor="#E8F5E9" Padding="15" StrokeShape="RoundRectangle 12" Stroke="Transparent">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="🔀 Multi-State Bindings" FontAttributes="Bold" FontSize="16" />
+                    
+                    <Grid ColumnDefinitions="*,Auto,Auto" RowDefinitions="Auto,Auto,Auto" RowSpacing="10">
+                        <Label Text="Online Status" VerticalOptions="Center" />
+                        <Switch Grid.Column="1" IsToggled="{Binding IsOnline}" />
+                        <Label Grid.Column="2" Text="{Binding ConnectionStatus}" 
+                               TextColor="{Binding IsOnline, Converter={StaticResource BoolToColorConverter}}"
+                               FontAttributes="Bold" VerticalOptions="Center" />
+                        
+                        <Label Grid.Row="1" Text="Verified Account" VerticalOptions="Center" />
+                        <Switch Grid.Row="1" Grid.Column="1" IsToggled="{Binding IsVerified}" />
+                        <Label Grid.Row="1" Grid.Column="2" Text="{Binding IsVerified, StringFormat='{0}'}" 
+                               VerticalOptions="Center" />
+                        
+                        <Label Grid.Row="2" Text="Premium Member" VerticalOptions="Center" />
+                        <Switch Grid.Row="2" Grid.Column="1" IsToggled="{Binding IsPremium}" />
+                        <Border Grid.Row="2" Grid.Column="2" 
+                                BackgroundColor="{Binding IsPremium, Converter={StaticResource BoolToColorConverter}}"
+                                Padding="8,4" StrokeShape="RoundRectangle 10" Stroke="Transparent">
+                            <Label Text="{Binding IsPremium, StringFormat='{0} ? Premium : Standard'}" 
+                                   TextColor="White" FontSize="12" />
+                        </Border>
+                    </Grid>
+                </VerticalStackLayout>
+            </Border>
+            
+            <!-- Section 4: Validation with Error Display -->
+            <Border BackgroundColor="#FFF3E0" Padding="15" StrokeShape="RoundRectangle 12" Stroke="Transparent">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="✅ Validation Bindings" FontAttributes="Bold" FontSize="16" />
+                    
+                    <Entry Text="{Binding EmailInput}" Placeholder="Enter email address" 
+                           Keyboard="Email" />
+                    
+                    <HorizontalStackLayout Spacing="10">
+                        <Label Text="{Binding IsEmailValid, StringFormat='Valid: {0}'}" />
+                        <BoxView WidthRequest="20" HeightRequest="20" CornerRadius="10"
+                                 Color="{Binding IsEmailValid, Converter={StaticResource BoolToColorConverter}}" />
+                    </HorizontalStackLayout>
+                    
+                    <Label Text="{Binding EmailError}" TextColor="Red" FontSize="12"
+                           IsVisible="{Binding IsEmailValid, Converter={StaticResource InvertBoolConverter}}" />
+                </VerticalStackLayout>
+            </Border>
+            
+            <!-- Section 5: Collection with Nested DataTemplates -->
+            <Border BackgroundColor="#F3E5F5" Padding="15" StrokeShape="RoundRectangle 12" Stroke="Transparent">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="📦 Nested Collection Bindings" FontAttributes="Bold" FontSize="16" />
+                    
+                    <CollectionView ItemsSource="{Binding Categories}" HeightRequest="200">
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate x:DataType="vm:Category">
+                                <Border BackgroundColor="White" Margin="0,5" Padding="10" 
+                                        StrokeShape="RoundRectangle 8" Stroke="Transparent">
+                                    <VerticalStackLayout Spacing="5">
+                                        <HorizontalStackLayout Spacing="10">
+                                            <Label Text="{Binding Icon}" FontSize="20" />
+                                            <Label Text="{Binding Name}" FontAttributes="Bold" />
+                                            <Label Text="{Binding TotalCount, StringFormat='({0} items)'}" 
+                                                   TextColor="Gray" />
+                                        </HorizontalStackLayout>
+                                        
+                                        <!-- Nested collection inside collection -->
+                                        <FlexLayout BindableLayout.ItemsSource="{Binding Items}" Wrap="Wrap">
+                                            <BindableLayout.ItemTemplate>
+                                                <DataTemplate x:DataType="vm:CategoryItem">
+                                                    <Border BackgroundColor="{Binding IsPopular, Converter={StaticResource BoolToColorConverter}}"
+                                                            Padding="6,3" Margin="2" StrokeShape="RoundRectangle 8" Stroke="Transparent">
+                                                        <Label Text="{Binding Name, StringFormat='{0}'}" 
+                                                               TextColor="White" FontSize="11" />
+                                                    </Border>
+                                                </DataTemplate>
+                                            </BindableLayout.ItemTemplate>
+                                        </FlexLayout>
+                                    </VerticalStackLayout>
+                                </Border>
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+                    </CollectionView>
+                </VerticalStackLayout>
+            </Border>
+            
+            <!-- Section 6: Order Summary with Complex Expressions -->
+            <Border BackgroundColor="#ECEFF1" Padding="15" StrokeShape="RoundRectangle 12" Stroke="Transparent">
+                <VerticalStackLayout Spacing="10">
+                    <HorizontalStackLayout Spacing="10">
+                        <Label Text="🛒 Order:" FontAttributes="Bold" FontSize="16" />
+                        <Label Text="{Binding OrderSummary.OrderId}" FontSize="16" />
+                        <Border BackgroundColor="#FF9800" Padding="6,2" StrokeShape="RoundRectangle 8" Stroke="Transparent">
+                            <Label Text="{Binding OrderSummary.Status}" TextColor="White" FontSize="11" />
+                        </Border>
+                    </HorizontalStackLayout>
+                    
+                    <CollectionView ItemsSource="{Binding OrderSummary.Items}" HeightRequest="120">
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate x:DataType="vm:OrderItem">
+                                <Grid ColumnDefinitions="*,Auto,Auto" Padding="5">
+                                    <Label Text="{Binding Name}" />
+                                    <Label Grid.Column="1" Text="{Binding Quantity, StringFormat='x{0}'}" TextColor="Gray" />
+                                    <Label Grid.Column="2" Text="{Binding Subtotal, StringFormat='${0:F2}'}" FontAttributes="Bold" />
+                                </Grid>
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+                    </CollectionView>
+                    
+                    <BoxView Color="#B0BEC5" HeightRequest="1" />
+                    <HorizontalStackLayout HorizontalOptions="End" Spacing="10">
+                        <Label Text="{Binding OrderSummary.TotalItems, StringFormat='{0} items'}" TextColor="Gray" />
+                        <Label Text="{Binding OrderSummary.Total, StringFormat='Total: ${0:F2}'}" FontAttributes="Bold" />
+                    </HorizontalStackLayout>
+                </VerticalStackLayout>
+            </Border>
+            
+            <!-- Section 7: Progress and Transfer Status -->
+            <Border BackgroundColor="#E0F7FA" Padding="15" StrokeShape="RoundRectangle 12" Stroke="Transparent">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="📊 Progress Bindings" FontAttributes="Bold" FontSize="16" />
+                    
+                    <Button Text="Simulate Transfer" Command="{Binding SimulateTransferCommand}" 
+                            BackgroundColor="#00ACC1" TextColor="White" />
+                    
+                    <Label Text="{Binding TransferStatus}" FontAttributes="Bold" HorizontalOptions="Center" />
+                    
+                    <Grid ColumnDefinitions="Auto,*,Auto" RowDefinitions="Auto,Auto" RowSpacing="5" ColumnSpacing="10">
+                        <Label Text="Download:" />
+                        <ProgressBar Grid.Column="1" Progress="{Binding DownloadProgress, Converter={StaticResource PercentToDecimalConverter}}" 
+                                     ProgressColor="#4CAF50" />
+                        <Label Grid.Column="2" Text="{Binding DownloadProgress, StringFormat='{0:F0}%'}" />
+                        
+                        <Label Grid.Row="1" Text="Upload:" />
+                        <ProgressBar Grid.Row="1" Grid.Column="1" Progress="{Binding UploadProgress, Converter={StaticResource PercentToDecimalConverter}}" 
+                                     ProgressColor="#2196F3" />
+                        <Label Grid.Row="1" Grid.Column="2" Text="{Binding UploadProgress, StringFormat='{0:F0}%'}" />
+                    </Grid>
+                </VerticalStackLayout>
+            </Border>
+            
+            <!-- Section 8: Notifications with Dynamic Updates -->
+            <Border BackgroundColor="#FBE9E7" Padding="15" StrokeShape="RoundRectangle 12" Stroke="Transparent">
+                <VerticalStackLayout Spacing="10">
+                    <HorizontalStackLayout Spacing="10">
+                        <Label Text="🔔 Notifications" FontAttributes="Bold" FontSize="16" />
+                        <Button Text="Add" Command="{Binding AddNotificationCommand}" 
+                                BackgroundColor="#FF5722" TextColor="White" HeightRequest="30" Padding="10,0" />
+                        <Button Text="Read All" Command="{Binding MarkAllReadCommand}" 
+                                BackgroundColor="Gray" TextColor="White" HeightRequest="30" Padding="10,0" />
+                    </HorizontalStackLayout>
+                    
+                    <CollectionView ItemsSource="{Binding Notifications}" HeightRequest="180">
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate x:DataType="vm:NotificationItem">
+                                <Border BackgroundColor="{Binding IsRead, Converter={StaticResource BoolToColorConverter}}"
+                                        Margin="0,3" Padding="10" StrokeShape="RoundRectangle 8" Stroke="Transparent"
+                                        Opacity="{Binding IsRead, Converter={StaticResource InvertBoolConverter}}">
+                                    <Grid ColumnDefinitions="Auto,*,Auto">
+                                        <Label Text="{Binding Icon}" FontSize="20" VerticalOptions="Center" />
+                                        <VerticalStackLayout Grid.Column="1" Margin="10,0">
+                                            <Label Text="{Binding Title}" FontAttributes="Bold" TextColor="White" />
+                                            <Label Text="{Binding Message}" FontSize="12" TextColor="White" />
+                                        </VerticalStackLayout>
+                                        <Label Grid.Column="2" Text="{Binding TimeAgo}" FontSize="11" 
+                                               TextColor="White" VerticalOptions="Center" />
+                                    </Grid>
+                                </Border>
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+                    </CollectionView>
+                </VerticalStackLayout>
+            </Border>
+            
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:HotReloadStressTest.ViewModels"
+             x:Class="HotReloadStressTest.Pages.IntensiveRenderingPage"
+             x:DataType="vm:IntensiveRenderingViewModel"
+             Title="Intensive Rendering">
+    
+    <ContentPage.BindingContext>
+        <vm:IntensiveRenderingViewModel />
+    </ContentPage.BindingContext>
+    
+    <ScrollView>
+        <VerticalStackLayout Spacing="15" Padding="20">
+            
+            <Label Text="⚡ Intensive Rendering Test" FontSize="24" FontAttributes="Bold" 
+                   TextColor="#E65100" HorizontalOptions="Center" />
+            
+            <Border BackgroundColor="#FFF3E0" Padding="15" StrokeShape="RoundRectangle 10" Stroke="Transparent">
+                <VerticalStackLayout Spacing="10">
+                    <HorizontalStackLayout HorizontalOptions="Center" Spacing="15">
+                        <Button Text="{Binding IsRunning, StringFormat='{0} ? Stop : Start'}" 
+                                Command="{Binding ToggleRenderingCommand}" 
+                                BackgroundColor="#FF9800" TextColor="White" />
+                        <Button Text="Reset" Command="{Binding ResetCommand}" 
+                                BackgroundColor="Gray" TextColor="White" />
+                    </HorizontalStackLayout>
+                    <Label Text="{Binding StatusText, StringFormat='Status: {0}'}" 
+                           HorizontalOptions="Center" FontAttributes="Bold" />
+                </VerticalStackLayout>
+            </Border>
+            
+            <Border BackgroundColor="#E8F5E9" Padding="15" StrokeShape="RoundRectangle 10" Stroke="Transparent">
+                <Grid ColumnDefinitions="*,*" RowDefinitions="Auto,Auto,Auto" ColumnSpacing="20" RowSpacing="10">
+                    <Label Text="Frames:" FontAttributes="Bold" />
+                    <Label Grid.Column="1" Text="{Binding FrameCount}" />
+                    <Label Grid.Row="1" Text="FPS:" FontAttributes="Bold" />
+                    <Label Grid.Row="1" Grid.Column="1" Text="{Binding Fps, StringFormat='{0:F1}'}" />
+                    <Label Grid.Row="2" Text="Updates:" FontAttributes="Bold" />
+                    <Label Grid.Row="2" Grid.Column="1" Text="{Binding UpdateCount}" />
+                </Grid>
+            </Border>
+            
+            <Border BackgroundColor="#E3F2FD" Padding="15" StrokeShape="RoundRectangle 10" Stroke="Transparent">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="Progress Animation:" FontAttributes="Bold" />
+                    <ProgressBar Progress="{Binding Progress, Converter={StaticResource PercentToDecimalConverter}}" 
+                                 ProgressColor="#2196F3" />
+                    <Label Text="{Binding Progress, StringFormat='Progress: {0:F0}%'}" HorizontalOptions="Center" />
+                </VerticalStackLayout>
+            </Border>
+            
+            <Border BackgroundColor="#F3E5F5" Padding="15" StrokeShape="RoundRectangle 10" Stroke="Transparent">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="Pulse Indicator:" FontAttributes="Bold" />
+                    <BoxView WidthRequest="60" HeightRequest="60" CornerRadius="30" HorizontalOptions="Center"
+                             Color="{Binding PulseActive, Converter={StaticResource BoolToColorConverter}}" />
+                </VerticalStackLayout>
+            </Border>
+            
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

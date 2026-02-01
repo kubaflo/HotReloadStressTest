@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:HotReloadStressTest.ViewModels"
+             x:Class="HotReloadStressTest.Pages.DiagnosticsPage"
+             x:DataType="vm:DiagnosticsViewModel"
+             Title="Diagnostics">
+    
+    <ContentPage.BindingContext>
+        <vm:DiagnosticsViewModel />
+    </ContentPage.BindingContext>
+    
+    <ScrollView>
+        <VerticalStackLayout Spacing="15" Padding="20">
+            
+            <Label Text="🔍 Hot Reload Diagnostics" FontSize="24" FontAttributes="Bold" 
+                   TextColor="#455A64" HorizontalOptions="Center" />
+            
+            <Border BackgroundColor="#ECEFF1" Padding="15" StrokeShape="RoundRectangle 10" Stroke="Transparent">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="Hot Reload Status" FontAttributes="Bold" FontSize="16" />
+                    <Label Text="{Binding HotReloadStatus, StringFormat='Status: {0}'}" />
+                    <Label Text="{Binding ReloadCount, StringFormat='Reload Count: {0}'}" />
+                    <Label Text="{Binding LastReloadTime, StringFormat='Last Reload: {0}'}" />
+                </VerticalStackLayout>
+            </Border>
+            
+            <Border BackgroundColor="#E3F2FD" Padding="15" StrokeShape="RoundRectangle 10" Stroke="Transparent">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="Device Info" FontAttributes="Bold" FontSize="16" />
+                    <Label Text="{Binding PlatformInfo}" />
+                    <Label Text="{Binding DebugInfo}" FontSize="12" TextColor="Gray" />
+                </VerticalStackLayout>
+            </Border>
+            
+            <Button Text="Simulate Reload" Command="{Binding SimulateReloadCommand}" 
+                    BackgroundColor="#607D8B" TextColor="White" />
+            
+            <Border BackgroundColor="#FFF8E1" Padding="15" StrokeShape="RoundRectangle 8" Stroke="Transparent">
+                <VerticalStackLayout Spacing="5">
+                    <Label Text="💡 Hot Reload Tips:" FontAttributes="Bold" />
+                    <Label Text="• Keep Debug configuration" FontSize="13" />
+                    <Label Text="• Avoid AOT/Trimming in Debug" FontSize="13" />
+                    <Label Text="• C# changes require rebuild" FontSize="13" />
+                    <Label Text="• XAML changes apply instantly" FontSize="13" />
+                </VerticalStackLayout>
+            </Border>
+            
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

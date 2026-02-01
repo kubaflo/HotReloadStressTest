@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:HotReloadStressTest.ViewModels"
+             x:Class="HotReloadStressTest.Pages.BindingContextPage"
+             x:DataType="vm:BindingContextViewModel"
+             Title="Binding Context">
+    
+    <ContentPage.BindingContext>
+        <vm:BindingContextViewModel />
+    </ContentPage.BindingContext>
+    
+    <ScrollView>
+        <VerticalStackLayout Spacing="15" Padding="20">
+            
+            <Label Text="🔗 BindingContext Test" FontSize="24" FontAttributes="Bold" 
+                   TextColor="#0D47A1" HorizontalOptions="Center" />
+            
+            <Border BackgroundColor="#E3F2FD" Padding="15" StrokeShape="RoundRectangle 10" Stroke="Transparent">
+                <HorizontalStackLayout HorizontalOptions="Center" Spacing="10">
+                    <Label Text="Total Changes:" VerticalOptions="Center" />
+                    <Label Text="{Binding ChangeCount}" FontSize="24" FontAttributes="Bold" 
+                           TextColor="#1976D2" VerticalOptions="Center" />
+                </HorizontalStackLayout>
+            </Border>
+            
+            <Border BackgroundColor="#F5F5F5" Padding="20" StrokeShape="RoundRectangle 12" Stroke="Transparent">
+                <VerticalStackLayout Spacing="15">
+                    <Label Text="User Name:" FontAttributes="Bold" />
+                    <Entry Text="{Binding UserName}" Placeholder="Enter your name" />
+                    
+                    <Label Text="Email:" FontAttributes="Bold" />
+                    <Entry Text="{Binding Email}" Placeholder="Enter email" Keyboard="Email" />
+                    
+                    <Label Text="Age:" FontAttributes="Bold" />
+                    <HorizontalStackLayout Spacing="10">
+                        <Stepper Value="{Binding Age}" Minimum="1" Maximum="120" />
+                        <Label Text="{Binding Age, StringFormat='Age: {0}'}" VerticalOptions="Center" />
+                    </HorizontalStackLayout>
+                    
+                    <HorizontalStackLayout Spacing="10">
+                        <Label Text="Subscribed:" VerticalOptions="Center" FontAttributes="Bold" />
+                        <Switch IsToggled="{Binding IsSubscribed}" />
+                    </HorizontalStackLayout>
+                    
+                    <Label Text="Notes:" FontAttributes="Bold" />
+                    <Editor Text="{Binding Notes}" HeightRequest="80" Placeholder="Notes..." />
+                </VerticalStackLayout>
+            </Border>
+            
+            <Button Text="Reset All Data" Command="{Binding ResetDataCommand}" 
+                    BackgroundColor="#F44336" TextColor="White" />
+            
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

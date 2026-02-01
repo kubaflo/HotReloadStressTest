@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="HotReloadStressTest.Pages.BasicHotReloadPage"
+             Title="Basic Hot Reload">
+    
+    <ScrollView>
+        <VerticalStackLayout Spacing="20" Padding="20">
+            
+            <Label Text="🔥 Basic Hot Reload Test" FontSize="24" FontAttributes="Bold" 
+                   TextColor="#FF5722" HorizontalOptions="Center" />
+            
+            <Label Text="Try changing colors, text, and layout below!" 
+                   HorizontalTextAlignment="Center" TextColor="Gray" />
+            
+            <Border BackgroundColor="#FFEBEE" Padding="20" StrokeShape="RoundRectangle 12" Stroke="Transparent">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="Change this text and save!" FontSize="18" FontAttributes="Bold" />
+                    <Label Text="Hot Reload should update instantly." />
+                </VerticalStackLayout>
+            </Border>
+            
+            <Button x:Name="counterButton" Text="Click Me (Counter: 0)" 
+                    Clicked="OnCounterClicked" BackgroundColor="#FF5722" TextColor="White" />
+            
+            <Border BackgroundColor="#E8F5E9" Padding="15" StrokeShape="RoundRectangle 8" Stroke="Transparent">
+                <VerticalStackLayout Spacing="5">
+                    <Label Text="🧪 Test Ideas:" FontAttributes="Bold" />
+                    <Label Text="• Change button color above" FontSize="13" />
+                    <Label Text="• Modify label text" FontSize="13" />
+                    <Label Text="• Adjust padding/spacing" FontSize="13" />
+                </VerticalStackLayout>
+            </Border>
+            
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

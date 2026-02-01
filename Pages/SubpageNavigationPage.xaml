@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:HotReloadStressTest.ViewModels"
+             x:Class="HotReloadStressTest.Pages.SubpageNavigationPage"
+             x:DataType="vm:SubpageNavigationViewModel"
+             Title="Subpage Navigation">
+    
+    <ContentPage.BindingContext>
+        <vm:SubpageNavigationViewModel />
+    </ContentPage.BindingContext>
+    
+    <ScrollView>
+        <VerticalStackLayout Spacing="15" Padding="20">
+            
+            <Label Text="📱 Subpage Navigation Test" FontSize="24" FontAttributes="Bold" 
+                   TextColor="#7B1FA2" HorizontalOptions="Center" />
+            
+            <Border BackgroundColor="#F3E5F5" Padding="15" StrokeShape="RoundRectangle 10" Stroke="Transparent">
+                <Grid ColumnDefinitions="*,*,*" RowSpacing="10">
+                    <VerticalStackLayout HorizontalOptions="Center">
+                        <Label Text="{Binding NavigationCount}" FontSize="24" FontAttributes="Bold" 
+                               TextColor="#7B1FA2" HorizontalOptions="Center" />
+                        <Label Text="Navigations" FontSize="12" TextColor="Gray" HorizontalOptions="Center" />
+                    </VerticalStackLayout>
+                    <VerticalStackLayout Grid.Column="1" HorizontalOptions="Center">
+                        <Label Text="{Binding ModalCount}" FontSize="24" FontAttributes="Bold" 
+                               TextColor="#7B1FA2" HorizontalOptions="Center" />
+                        <Label Text="Modals" FontSize="12" TextColor="Gray" HorizontalOptions="Center" />
+                    </VerticalStackLayout>
+                    <VerticalStackLayout Grid.Column="2" HorizontalOptions="Center">
+                        <Label Text="{Binding StackDepth}" FontSize="24" FontAttributes="Bold" 
+                               TextColor="#7B1FA2" HorizontalOptions="Center" />
+                        <Label Text="Stack Depth" FontSize="12" TextColor="Gray" HorizontalOptions="Center" />
+                    </VerticalStackLayout>
+                </Grid>
+            </Border>
+            
+            <Border BackgroundColor="#E8F5E9" Padding="15" StrokeShape="RoundRectangle 10" Stroke="Transparent">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="Push Navigation:" FontAttributes="Bold" />
+                    <Button Text="Simple Subpage" Clicked="OnSimpleSubpageClicked" 
+                            BackgroundColor="#4CAF50" TextColor="White" />
+                    <Button Text="Content Subpage" Clicked="OnContentSubpageClicked" 
+                            BackgroundColor="#8BC34A" TextColor="White" />
+                </VerticalStackLayout>
+            </Border>
+            
+            <Border BackgroundColor="#E3F2FD" Padding="15" StrokeShape="RoundRectangle 10" Stroke="Transparent">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="Modal Navigation:" FontAttributes="Bold" />
+                    <Button Text="Modal Page" Clicked="OnModalPageClicked" 
+                            BackgroundColor="#2196F3" TextColor="White" />
+                    <Button Text="Modal Form" Clicked="OnModalFormClicked" 
+                            BackgroundColor="#03A9F4" TextColor="White" />
+                </VerticalStackLayout>
+            </Border>
+            
+            <Border BackgroundColor="#ECEFF1" Padding="15" StrokeShape="RoundRectangle 10" Stroke="Transparent">
+                <VerticalStackLayout Spacing="10">
+                    <HorizontalStackLayout>
+                        <Label Text="📋 Navigation History" FontAttributes="Bold" HorizontalOptions="Fill" />
+                    </HorizontalStackLayout>
+                    <CollectionView ItemsSource="{Binding NavigationHistory}" HeightRequest="150">
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate x:DataType="x:String">
+                                <Label Text="{Binding}" FontSize="12" TextColor="Gray" />
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+                    </CollectionView>
+                </VerticalStackLayout>
+            </Border>
+            
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:HotReloadStressTest.ViewModels"
+             x:Class="HotReloadStressTest.Pages.ComplexLayoutPage"
+             x:DataType="vm:ComplexLayoutViewModel"
+             Title="Complex Layout">
+    
+    <ContentPage.BindingContext>
+        <vm:ComplexLayoutViewModel />
+    </ContentPage.BindingContext>
+    
+    <Grid RowDefinitions="Auto,*,Auto" Padding="10">
+        
+        <VerticalStackLayout Grid.Row="0" Spacing="10" Padding="10">
+            <Label Text="🏗️ Complex Layout Test" FontSize="24" FontAttributes="Bold" 
+                   TextColor="#2E7D32" HorizontalOptions="Center" />
+            
+            <HorizontalStackLayout HorizontalOptions="Center" Spacing="15">
+                <Label Text="{Binding LayoutMode, StringFormat='Mode: {0}'}" VerticalOptions="Center" />
+                <Button Text="Toggle" Command="{Binding ToggleLayoutCommand}" 
+                        BackgroundColor="#4CAF50" TextColor="White" HeightRequest="35" />
+                <Button Text="Add" Command="{Binding AddItemCommand}" 
+                        BackgroundColor="#2196F3" TextColor="White" HeightRequest="35" />
+            </HorizontalStackLayout>
+        </VerticalStackLayout>
+        
+        <CollectionView Grid.Row="1" ItemsSource="{Binding Items}" Margin="5">
+            <CollectionView.ItemsLayout>
+                <GridItemsLayout Orientation="Vertical" Span="{Binding ColumnCount}" 
+                                 HorizontalItemSpacing="8" VerticalItemSpacing="8" />
+            </CollectionView.ItemsLayout>
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="vm:LayoutItem">
+                    <Border BackgroundColor="#E8F5E9" StrokeShape="RoundRectangle 10" 
+                            Stroke="Transparent" Padding="12">
+                        <Grid RowDefinitions="Auto,Auto,Auto" ColumnDefinitions="Auto,*">
+                            <Label Grid.RowSpan="2" Text="{Binding Icon}" FontSize="32" 
+                                   VerticalOptions="Center" Margin="0,0,10,0" />
+                            <Label Grid.Column="1" Text="{Binding Title}" FontSize="16" 
+                                   FontAttributes="Bold" TextColor="#1B5E20" />
+                            <Label Grid.Row="1" Grid.Column="1" Text="{Binding Description}" 
+                                   FontSize="13" TextColor="Gray" />
+                            <Label Grid.Row="2" Grid.ColumnSpan="2" 
+                                   Text="{Binding IsCompleted, StringFormat='Completed: {0}'}" 
+                                   FontSize="11" TextColor="#666" Margin="0,5,0,0" />
+                        </Grid>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+        
+        <Border Grid.Row="2" BackgroundColor="#FFF3E0" Padding="10" Margin="5" 
+                StrokeShape="RoundRectangle 8" Stroke="Transparent">
+            <VerticalStackLayout Spacing="5">
+                <Label Text="🔀 FlexLayout Test:" FontSize="12" FontAttributes="Bold" />
+                <FlexLayout Wrap="Wrap" JustifyContent="SpaceEvenly" AlignItems="Center">
+                    <BoxView Color="#F44336" WidthRequest="40" HeightRequest="40" CornerRadius="5" Margin="3" />
+                    <BoxView Color="#9C27B0" WidthRequest="40" HeightRequest="40" CornerRadius="5" Margin="3" />
+                    <BoxView Color="#2196F3" WidthRequest="40" HeightRequest="40" CornerRadius="5" Margin="3" />
+                    <BoxView Color="#4CAF50" WidthRequest="40" HeightRequest="40" CornerRadius="5" Margin="3" />
+                </FlexLayout>
+            </VerticalStackLayout>
+        </Border>
+        
+    </Grid>
+</ContentPage>

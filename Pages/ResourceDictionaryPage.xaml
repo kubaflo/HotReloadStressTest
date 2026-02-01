@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:HotReloadStressTest.ViewModels"
+             x:Class="HotReloadStressTest.Pages.ResourceDictionaryPage"
+             x:DataType="vm:ResourceDictionaryViewModel"
+             Title="Resource Dictionary">
+    
+    <ContentPage.BindingContext>
+        <vm:ResourceDictionaryViewModel />
+    </ContentPage.BindingContext>
+    
+    <ContentPage.Resources>
+        <Color x:Key="PageAccentColor">#6200EE</Color>
+        <Color x:Key="CardBackgroundColor">#F3E5F5</Color>
+        <x:Double x:Key="TitleFontSize">24</x:Double>
+    </ContentPage.Resources>
+    
+    <ScrollView>
+        <VerticalStackLayout Spacing="15" Padding="20">
+            
+            <Label Text="📚 Resource Dictionary Test" 
+                   FontSize="{StaticResource TitleFontSize}"
+                   TextColor="{StaticResource PageAccentColor}"
+                   FontAttributes="Bold" HorizontalOptions="Center" />
+            
+            <Border BackgroundColor="{StaticResource CardBackgroundColor}" 
+                    Padding="20" StrokeShape="RoundRectangle 12" Stroke="Transparent">
+                <VerticalStackLayout Spacing="8">
+                    <Label Text="Styled Card" TextColor="{StaticResource PageAccentColor}" FontAttributes="Bold" />
+                    <Label Text="Try changing PageAccentColor or CardBackgroundColor in Resources!" />
+                </VerticalStackLayout>
+            </Border>
+            
+            <Border BackgroundColor="#E3F2FD" Padding="15" StrokeShape="RoundRectangle 8" Stroke="Transparent">
+                <VerticalStackLayout>
+                    <Label Text="Items List:" FontAttributes="Bold" />
+                    <CollectionView ItemsSource="{Binding Items}">
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate x:DataType="x:String">
+                                <Border BackgroundColor="White" Margin="0,3" Padding="10" 
+                                        StrokeShape="RoundRectangle 5" Stroke="Transparent">
+                                    <Label Text="{Binding}" />
+                                </Border>
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+                    </CollectionView>
+                </VerticalStackLayout>
+            </Border>
+            
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

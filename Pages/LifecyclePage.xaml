@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:HotReloadStressTest.ViewModels"
+             x:Class="HotReloadStressTest.Pages.LifecyclePage"
+             x:DataType="vm:LifecycleViewModel"
+             Title="Lifecycle">
+    
+    <ContentPage.BindingContext>
+        <vm:LifecycleViewModel />
+    </ContentPage.BindingContext>
+    
+    <ScrollView>
+        <VerticalStackLayout Spacing="15" Padding="20">
+            
+            <Label Text="🔄 Lifecycle Test" FontSize="24" FontAttributes="Bold" 
+                   TextColor="#1565C0" HorizontalOptions="Center" />
+            
+            <Border BackgroundColor="#E3F2FD" Padding="15" StrokeShape="RoundRectangle 10" Stroke="Transparent">
+                <Grid ColumnDefinitions="*,*" RowDefinitions="Auto,Auto,Auto,Auto" ColumnSpacing="15" RowSpacing="10">
+                    <Label Text="OnAppearing:" FontAttributes="Bold" />
+                    <Label Grid.Column="1" Text="{Binding AppearCount}" />
+                    <Label Grid.Row="1" Text="OnDisappearing:" FontAttributes="Bold" />
+                    <Label Grid.Row="1" Grid.Column="1" Text="{Binding DisappearCount}" />
+                    <Label Grid.Row="2" Text="Last Appear:" FontAttributes="Bold" />
+                    <Label Grid.Row="2" Grid.Column="1" Text="{Binding LastAppearTime}" />
+                    <Label Grid.Row="3" Text="Last Disappear:" FontAttributes="Bold" />
+                    <Label Grid.Row="3" Grid.Column="1" Text="{Binding LastDisappearTime}" />
+                </Grid>
+            </Border>
+            
+            <Border BackgroundColor="#F5F5F5" Padding="15" StrokeShape="RoundRectangle 10" Stroke="Transparent">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="Async Data Loading:" FontAttributes="Bold" />
+                    <Button Text="Load Data" Command="{Binding LoadDataAsyncCommand}" 
+                            BackgroundColor="#1976D2" TextColor="White" />
+                    <ActivityIndicator IsRunning="{Binding IsLoading}" IsVisible="{Binding IsLoading}" />
+                    <Label Text="{Binding LoadedData}" TextColor="Green" />
+                </VerticalStackLayout>
+            </Border>
+            
+            <Border BackgroundColor="#FFF8E1" Padding="15" StrokeShape="RoundRectangle 10" Stroke="Transparent">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="Dynamic Items:" FontAttributes="Bold" />
+                    <Button Text="Add Dynamic Item" Command="{Binding AddDynamicItemCommand}" 
+                            BackgroundColor="#FF9800" TextColor="White" />
+                    <CollectionView ItemsSource="{Binding DynamicItems}" HeightRequest="150">
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate x:DataType="vm:DynamicItem">
+                                <Border BackgroundColor="White" Margin="0,2" Padding="10" 
+                                        StrokeShape="RoundRectangle 5" Stroke="Transparent">
+                                    <Label Text="{Binding Title}" />
+                                </Border>
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+                    </CollectionView>
+                </VerticalStackLayout>
+            </Border>
+            
+            <Border BackgroundColor="#ECEFF1" Padding="15" StrokeShape="RoundRectangle 10" Stroke="Transparent">
+                <VerticalStackLayout Spacing="10">
+                    <HorizontalStackLayout>
+                        <Label Text="📋 Lifecycle Log" FontAttributes="Bold" HorizontalOptions="Fill" />
+                        <Button Text="Clear" Command="{Binding ClearLogCommand}" 
+                                BackgroundColor="Gray" TextColor="White" HeightRequest="30" />
+                    </HorizontalStackLayout>
+                    <CollectionView ItemsSource="{Binding LifecycleLog}" HeightRequest="120">
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate x:DataType="x:String">
+                                <Label Text="{Binding}" FontSize="12" TextColor="Gray" />
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+                    </CollectionView>
+                </VerticalStackLayout>
+            </Border>
+            
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

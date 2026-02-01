@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:skia="clr-namespace:SkiaSharp.Views.Maui.Controls;assembly=SkiaSharp.Views.Maui.Controls"
+             x:Class="HotReloadStressTest.Pages.SkiaSharpPage"
+             Title="SkiaSharp">
+    
+    <ScrollView>
+        <VerticalStackLayout Spacing="20" Padding="20">
+            
+            <Label Text="🎨 SkiaSharp Canvas Test" FontSize="24" FontAttributes="Bold" 
+                   TextColor="#1565C0" HorizontalOptions="Center" />
+            
+            <Border BackgroundColor="#E3F2FD" Padding="10" StrokeShape="RoundRectangle 10" Stroke="Transparent">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="SkiaSharp Canvas:" FontAttributes="Bold" />
+                    <skia:SKCanvasView x:Name="canvasView" HeightRequest="200" PaintSurface="OnPaintSurface" />
+                    <Button Text="Redraw Canvas" Clicked="OnRedrawClicked" 
+                            BackgroundColor="#1976D2" TextColor="White" />
+                </VerticalStackLayout>
+            </Border>
+            
+            <Border BackgroundColor="#F5F5F5" Padding="15" StrokeShape="RoundRectangle 10" Stroke="Transparent">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="Canvas Controls:" FontAttributes="Bold" />
+                    <Label Text="{Binding Source={x:Reference circleSlider}, Path=Value, StringFormat='Circle Size: {0:F0}'}" />
+                    <Slider x:Name="circleSlider" Minimum="20" Maximum="100" Value="50" ValueChanged="OnSliderChanged" />
+                    <Label Text="{Binding Source={x:Reference rotationSlider}, Path=Value, StringFormat='Rotation: {0:F0}°'}" />
+                    <Slider x:Name="rotationSlider" Minimum="0" Maximum="360" Value="0" ValueChanged="OnSliderChanged" />
+                </VerticalStackLayout>
+            </Border>
+            
+            <Border BackgroundColor="#FFF3E0" Padding="15" StrokeShape="RoundRectangle 8" Stroke="Transparent">
+                <VerticalStackLayout Spacing="5">
+                    <Label Text="🧪 Hot Reload with SkiaSharp:" FontAttributes="Bold" />
+                    <Label Text="✅ Slider bindings and XAML layout changes" FontSize="13" />
+                    <Label Text="❌ C# drawing code requires rebuild" FontSize="13" />
+                </VerticalStackLayout>
+            </Border>
+            
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

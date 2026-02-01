@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:controls="clr-namespace:HotReloadStressTest.Controls"
+             x:Class="HotReloadStressTest.Pages.CustomControlPage"
+             Title="Custom Controls">
+    
+    <ScrollView>
+        <VerticalStackLayout Spacing="20" Padding="20">
+            
+            <Label Text="🎨 Custom Controls Test" FontSize="24" FontAttributes="Bold" 
+                   TextColor="#00796B" HorizontalOptions="Center" />
+            
+            <Label Text="Modify StatusCard.xaml or ParameterizedCard.xaml - all instances update!"
+                   HorizontalTextAlignment="Center" TextColor="Gray" />
+            
+            <controls:StatusCard IconText="✅" Title="Active Service" 
+                                 Description="Running normally" Status="Active" StatusColor="Green" />
+            
+            <controls:StatusCard IconText="⚠️" Title="Pending Task" 
+                                 Description="Waiting for approval" Status="Pending" StatusColor="Orange" />
+            
+            <controls:StatusCard IconText="❌" Title="Failed Process" 
+                                 Description="Error occurred" Status="Failed" StatusColor="Red" />
+            
+            <controls:ParameterizedCard Title="Custom Card" 
+                                        Message="This is a parameterized control"
+                                        HotReloadNote="Try changing ParameterizedCard.xaml!" />
+            
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
