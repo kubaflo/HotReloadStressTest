@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:HotReloadStressTest.ViewModels"
+             xmlns:local="clr-namespace:HotReloadStressTest"
+             x:Class="HotReloadStressTest.Pages.BackgroundTasksPage"
+             x:DataType="vm:BackgroundTasksViewModel"
+             Title="Background Tasks">
+    
+    <ContentPage.Resources>
+        <local:TaskStatusToColorConverter x:Key="TaskStatusColorConverter" />
+        <local:StringNotEmptyConverter x:Key="StringNotEmptyConverter" />
+    </ContentPage.Resources>
+    
+    <ScrollView>
+        <VerticalStackLayout Spacing="15" Padding="15">
+            
+            <Label Text="⚡ Background Tasks &amp; DI" FontSize="24" FontAttributes="Bold" 
+                   TextColor="#1565C0" HorizontalOptions="Center" />
+            
+            <Label Text="Testing multiple dependency injections with concurrent background operations"
+                   FontSize="12" TextColor="Gray" HorizontalOptions="Center" />
+            
+            <!-- Status Panel -->
+            <Border BackgroundColor="#E3F2FD" Padding="15" StrokeShape="RoundRectangle 10" Stroke="Transparent">
+                <Grid ColumnDefinitions="*,*,*,*" RowDefinitions="Auto,Auto">
+                    <VerticalStackLayout Grid.Column="0">
+                        <Label Text="{Binding ActiveTasksCount}" FontSize="28" FontAttributes="Bold" TextColor="#1976D2" HorizontalOptions="Center" />
+                        <Label Text="Active" FontSize="11" TextColor="Gray" HorizontalOptions="Center" />
+                    </VerticalStackLayout>
+                    <VerticalStackLayout Grid.Column="1">
+                        <Label Text="{Binding CompletedTasksCount}" FontSize="28" FontAttributes="Bold" TextColor="#388E3C" HorizontalOptions="Center" />
+                        <Label Text="Completed" FontSize="11" TextColor="Gray" HorizontalOptions="Center" />
+                    </VerticalStackLayout>
+                    <VerticalStackLayout Grid.Column="2">
+                        <Label Text="{Binding FailedTasksCount}" FontSize="28" FontAttributes="Bold" TextColor="#D32F2F" HorizontalOptions="Center" />
+                        <Label Text="Failed" FontSize="11" TextColor="Gray" HorizontalOptions="Center" />
+                    </VerticalStackLayout>
+                    <VerticalStackLayout Grid.Column="3">
+                        <Label Text="{Binding NetworkLatency, StringFormat='{0}ms'}" FontSize="28" FontAttributes="Bold" TextColor="#7B1FA2" HorizontalOptions="Center" />
+                        <Label Text="Latency" FontSize="11" TextColor="Gray" HorizontalOptions="Center" />
+                    </VerticalStackLayout>
+                    
+                    <Label Grid.Row="1" Grid.ColumnSpan="4" Text="{Binding StatusMessage}" 
+                           FontSize="14" TextColor="#455A64" HorizontalOptions="Center" Margin="0,10,0,0" />
+                </Grid>
+            </Border>
+            
+            <!-- Overall Progress -->
+            <Border BackgroundColor="#F5F5F5" Padding="10" StrokeShape="RoundRectangle 8" Stroke="Transparent">
+                <VerticalStackLayout Spacing="5">
+                    <Label Text="Overall Progress" FontSize="12" FontAttributes="Bold" />
+                    <ProgressBar Progress="{Binding OverallProgress, Converter={StaticResource PercentToDecimalConverter}}" 
+                                 ProgressColor="#1976D2" HeightRequest="8" />
+                    <Label Text="{Binding OverallProgress, StringFormat='{0:F1}%'}" FontSize="11" TextColor="Gray" HorizontalOptions="End" />
+                    <Label Text="{Binding TotalBytesProcessed, StringFormat='Total processed: {0:N0} bytes'}" FontSize="11" TextColor="Gray" />
+                </VerticalStackLayout>
+            </Border>
+            
+            <!-- Control Buttons -->
+            <HorizontalStackLayout Spacing="10" HorizontalOptions="Center">
+                <Button Text="▶ Start All" Command="{Binding StartAllTasksCommand}" 
+                        BackgroundColor="#4CAF50" TextColor="White" WidthRequest="100"
+                        IsEnabled="{Binding IsRunning, Converter={StaticResource InvertBoolConverter}}" />
+                <Button Text="⏹ Stop" Command="{Binding StopAllTasksCommand}" 
+                        BackgroundColor="#F44336" TextColor="White" WidthRequest="100"
+                        IsEnabled="{Binding IsRunning}" />
+                <Button Text="🗑 Clear Cache" Command="{Binding ClearCacheCommand}" 
+                        BackgroundColor="#FF9800" TextColor="White" WidthRequest="100" />
+            </HorizontalStackLayout>
+            
+            <!-- Download Tasks List -->
+            <Border BackgroundColor="White" Padding="10" StrokeShape="RoundRectangle 10" Stroke="#E0E0E0">
+                <VerticalStackLayout Spacing="5">
+                    <Label Text="Download Tasks" FontSize="14" FontAttributes="Bold" TextColor="#37474F" />
+                    
+                    <CollectionView ItemsSource="{Binding DownloadTasks}" HeightRequest="250">
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate x:DataType="vm:DownloadTask">
+                                <Border Margin="0,3" Padding="10" BackgroundColor="#FAFAFA" StrokeShape="RoundRectangle 6" Stroke="#E0E0E0">
+                                    <Grid ColumnDefinitions="*,80,60" RowDefinitions="Auto,Auto">
+                                        <Label Text="{Binding Name}" FontSize="13" FontAttributes="Bold" TextColor="#37474F" />
+                                        <Label Grid.Column="1" Text="{Binding Status}" FontSize="11" 
+                                               TextColor="{Binding Status, Converter={StaticResource TaskStatusColorConverter}}" 
+                                               HorizontalOptions="End" />
+                                        <Label Grid.Column="2" Text="{Binding Progress, StringFormat='{0:F0}%'}" 
+                                               FontSize="11" TextColor="Gray" HorizontalOptions="End" />
+                                        <ProgressBar Grid.Row="1" Grid.ColumnSpan="3" 
+                                                     Progress="{Binding Progress, Converter={StaticResource PercentToDecimalConverter}}" 
+                                                     ProgressColor="{Binding Status, Converter={StaticResource TaskStatusColorConverter}}" 
+                                                     HeightRequest="4" Margin="0,5,0,0" />
+                                    </Grid>
+                                </Border>
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+                    </CollectionView>
+                </VerticalStackLayout>
+            </Border>
+            
+            <!-- Activity Log -->
+            <Border BackgroundColor="#263238" Padding="10" StrokeShape="RoundRectangle 10" Stroke="Transparent">
+                <VerticalStackLayout Spacing="5">
+                    <HorizontalStackLayout>
+                        <Label Text="📋 Activity Log" FontSize="14" FontAttributes="Bold" TextColor="White" HorizontalOptions="Start" />
+                        <Button Text="Clear" Command="{Binding ClearLogCommand}" 
+                                BackgroundColor="Transparent" TextColor="#90CAF9" FontSize="12" Padding="5" HorizontalOptions="End" />
+                    </HorizontalStackLayout>
+                    
+                    <CollectionView ItemsSource="{Binding ActivityLog}" HeightRequest="150">
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate x:DataType="x:String">
+                                <Label Text="{Binding}" FontSize="11" TextColor="#B0BEC5" FontFamily="Courier" />
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+                    </CollectionView>
+                </VerticalStackLayout>
+            </Border>
+            
+            <!-- Error Display -->
+            <Border BackgroundColor="#FFEBEE" Padding="10" StrokeShape="RoundRectangle 8" Stroke="Transparent"
+                    IsVisible="{Binding LastError, Converter={StaticResource StringNotEmptyConverter}}">
+                <Label Text="{Binding LastError, StringFormat='⚠️ {0}'}" FontSize="12" TextColor="#C62828" />
+            </Border>
+            
+            <!-- DI Info -->
+            <Border BackgroundColor="#E8F5E9" Padding="10" StrokeShape="RoundRectangle 8" Stroke="Transparent">
+                <VerticalStackLayout Spacing="3">
+                    <Label Text="💉 Injected Services:" FontSize="12" FontAttributes="Bold" TextColor="#2E7D32" />
+                    <Label Text="• IDataDownloadService • IImageProcessingService" FontSize="10" TextColor="#558B2F" />
+                    <Label Text="• ICacheService • IAnalyticsService" FontSize="10" TextColor="#558B2F" />
+                    <Label Text="• INetworkMonitorService • ICompressionService" FontSize="10" TextColor="#558B2F" />
+                    <Label Text="• IEncryptionService • ILoggerService" FontSize="10" TextColor="#558B2F" />
+                </VerticalStackLayout>
+            </Border>
+            
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

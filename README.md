@@ -15,7 +15,7 @@
 
 ## 📖 Overview
 
-This application provides **13 specialized test pages** that cover common scenarios where MAUI Hot Reload may behave unexpectedly. Use it to:
+This application provides **14 specialized test pages** that cover common scenarios where MAUI Hot Reload may behave unexpectedly. Use it to:
 
 - ✅ Validate Hot Reload works in your development environment
 - 🔍 Identify edge cases that break Hot Reload
@@ -38,6 +38,7 @@ This application provides **13 specialized test pages** that cover common scenar
 | 🔗 **Complex Bindings** | Nested objects, computed properties | ✅ Full |
 | 🎨 **SkiaSharp** | Native canvas rendering | ❌ C# only |
 | 🔍 **Diagnostics** | Environment info, reload simulation | ✅ Full |
+| ⚡ **Background Tasks** | DI services, concurrent background operations | ⚠️ Partial |
 
 ## 🚀 Getting Started
 
@@ -111,14 +112,19 @@ HotReloadStressTest/
 │   ├── BasicHotReloadPage.xaml  # Simple XAML tests
 │   ├── ComplexBindingsPage.xaml # Advanced binding scenarios
 │   ├── AnimationsPage.xaml      # Running animations
-│   └── ... (10 more pages)
+│   ├── BackgroundTasksPage.xaml # DI & background operations
+│   └── ... (9 more pages)
 ├── 📁 ViewModels/
 │   ├── MainViewModel.cs
 │   ├── ComplexBindingsViewModel.cs
-│   └── ... (7 more ViewModels)
+│   ├── BackgroundTasksViewModel.cs
+│   └── ... (6 more ViewModels)
+├── 📁 Services/
+│   ├── IDataDownloadService.cs  # Service interfaces
+│   └── DataDownloadService.cs   # Service implementations
 ├── App.xaml                     # Global resources
 ├── AppShell.xaml                # Flyout navigation
-└── MauiProgram.cs               # App configuration
+└── MauiProgram.cs               # App configuration & DI
 ```
 
 ## 🎨 Features Demonstrated
@@ -149,6 +155,20 @@ public double TotalPrice => (BasePrice * Quantity) + TaxAmount - DiscountAmount;
 <Entry Text="{Binding EmailInput}" />
 <Label Text="{Binding EmailError}" 
        IsVisible="{Binding IsEmailValid, Converter={StaticResource InvertBoolConverter}}" />
+```
+
+### Dependency Injection with Background Tasks
+```csharp
+// 8 injected services for concurrent operations
+public BackgroundTasksViewModel(
+    IDataDownloadService downloadService,
+    IImageProcessingService imageProcessingService,
+    ICacheService cacheService,
+    IAnalyticsService analyticsService,
+    INetworkMonitorService networkMonitorService,
+    ICompressionService compressionService,
+    IEncryptionService encryptionService,
+    ILoggerService loggerService) { ... }
 ```
 
 ## 📱 Screenshots

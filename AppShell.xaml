@@ -66,5 +66,9 @@
     <FlyoutItem Title="🔍 Diagnostics" Route="Diagnostics">
         <ShellContent ContentTemplate="{DataTemplate pages:DiagnosticsPage}" />
     </FlyoutItem>
+    
+    <FlyoutItem Title="⚡ Background Tasks" Route="BackgroundTasks">
+        <ShellContent ContentTemplate="{DataTemplate pages:BackgroundTasksPage}" />
+    </FlyoutItem>
 
 </Shell>
