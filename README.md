@@ -174,7 +174,15 @@ public BackgroundTasksViewModel(
 ## 📱 Screenshots
 
 <p align="center">
-  <i>Run the app to see Hot Reload in action!</i>
+  <img src="Screenshots/01_home.png" width="250" alt="Home Page" />
+  <img src="Screenshots/02_flyout.png" width="250" alt="Flyout Navigation" />
+  <img src="Screenshots/03_background_tasks.png" width="250" alt="Background Tasks" />
+</p>
+
+<p align="center">
+  <img src="Screenshots/04_animations.png" width="250" alt="Animations" />
+  <img src="Screenshots/05_complex_bindings.png" width="250" alt="Complex Bindings" />
+  <img src="Screenshots/06_skiasharp.png" width="250" alt="SkiaSharp Canvas" />
 </p>
 
 ## 🔧 Configuration
